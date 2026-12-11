@@ -1,104 +1,159 @@
-# SiPerdu – Sistem Perpustakaan Terpadu (Template Praktikum)
+# Bloomé Flower Shop – Sistem Informasi Penjualan Bunga
 
-Template proyek praktikum **Pemrograman Internet** menggunakan **Laravel 12**.
-Repository ini berisi kondisi akhir **Pertemuan 10 (Laravel Fundamental)** dan menjadi titik awal untuk **Pertemuan 11 (MVC, Migration, Seeder, Eloquent)**.
+Bloomé Flower Shop merupakan aplikasi web penjualan bunga berbasis Laravel yang dibuat untuk memenuhi tugas Ujian Akhir Semester (UAS) mata kuliah Pemrograman Internet, Program Studi Pendidikan Sistem dan Teknologi Informasi, UPI Kampus Purwakarta.
 
-Tampilan admin dan user sudah jadi, tetapi data buku masih statis (ditulis langsung di Blade). Pada Pertemuan 11 data tersebut akan diambil dari database.
+Aplikasi ini menyediakan layanan katalog bunga, keranjang belanja, checkout, dan riwayat pesanan bagi pengunjung, serta pengelolaan produk, kategori, dan transaksi bagi administrator.
 
-## Isi Template
+## Fitur Aplikasi
 
-| Bagian | Isi |
-| --- | --- |
-| Routing | `routes/web.php`: halaman user dan admin dengan named route |
-| Controller | `HomeController`, `Admin/DashboardController`, `Admin/BukuController` |
-| Layout Blade | `layout/user.blade.php`, `layout/admin.blade.php`, `layout/sidebar-admin.blade.php` |
-| View User | `user/home.blade.php`, `user/buku/katalog.blade.php` |
-| View Admin | `admin/dashboard.blade.php`, `admin/data-buku.blade.php` |
-| Aset | `public/assetsUser` (template Eduleb) dan `public/assetsAdmin` |
+### 1. Pengunjung
 
-| URL | Halaman |
-| --- | --- |
-| `/` | Home (POV user) |
-| `/katalog-buku` | Katalog Buku (POV user) |
-| `/admin/dashboard` | Dashboard (POV admin) |
-| `/admin/data-buku` | Data Buku (POV admin) |
+- Registrasi dan login akun.
+- Melihat halaman utama Bloomé Flower Shop.
+- Melihat katalog dan detail produk bunga.
+- Melakukan pencarian produk.
+- Menambahkan produk ke keranjang belanja.
+- Melakukan checkout dengan metode pembayaran COD.
+- Melihat riwayat dan detail pesanan.
+- Mengelola profil akun.
 
-## Kebutuhan
+### 2. Administrator
 
-- XAMPP (Apache + MySQL)
-- PHP **8.4 atau lebih baru** (lihat catatan versi PHP di bawah)
-- Composer
-- Git dan VS Code
+- Login sebagai administrator.
+- Melihat dashboard dan informasi penjualan.
+- Mengelola data produk bunga (Create, Read, Update, Delete).
+- Mengelola kategori bunga.
+- Melihat data transaksi dan detail pesanan.
+- Memperbarui status pesanan.
 
-## Cara Memakai Template
+## Teknologi yang Digunakan
 
-1. Klik tombol hijau **Use this template → Create a new repository** di halaman GitHub ini.
-2. Beri nama repository kalian, misalnya `perpustakaan-nim`, lalu klik **Create repository**.
-3. Clone repository kalian ke folder `htdocs`:
+| Teknologi       | Keterangan                  |
+| --------------- | --------------------------- |
+| Laravel 12      | Framework aplikasi web      |
+| PHP 8.2         | Bahasa pemrograman backend  |
+| MySQL / MariaDB | Sistem manajemen basis data |
+| HTML            | Struktur halaman web        |
+| CSS             | Pengaturan tampilan         |
+| Bootstrap       | Framework antarmuka         |
+| JavaScript      | Interaksi halaman web       |
+| Blade           | Template engine Laravel     |
+| Git & GitHub    | Pengelolaan kode sumber     |
 
-   ```bash
-   cd C:\xampp\htdocs
-   git clone https://github.com/<username>/<nama-repo>.git perpustakaan
-   cd perpustakaan
-   ```
+## Struktur Aplikasi
 
-4. Pasang dependency dan siapkan file `.env`:
+| Bagian                     | Keterangan                                 |
+| -------------------------- | ------------------------------------------ |
+| `app/Http/Controllers`     | Mengatur proses dan logika aplikasi        |
+| `app/Models`               | Mengelola model dan hubungan database      |
+| `app/Http/Middleware`      | Mengatur pembatasan akses berdasarkan role |
+| `database/migrations`      | Struktur tabel database                    |
+| `database/seeders`         | Data awal aplikasi                         |
+| `resources/views`          | Halaman antarmuka menggunakan Blade        |
+| `routes/web.php`           | Pengaturan rute aplikasi                   |
+| `public/assetsUser`        | Aset tampilan pengunjung                   |
+| `public/assetsAdmin`       | Aset tampilan administrator                |
+| `storage/app/public/cover` | Penyimpanan foto produk bunga              |
 
-   ```bash
-   composer install
-   copy .env.example .env
-   php artisan key:generate
-   ```
+## Hak Akses Pengguna
 
-5. Nyalakan **MySQL** di XAMPP, lalu buat database bernama `perpustakaan` di phpMyAdmin.
-6. Periksa bagian database di `.env` (sudah diisi untuk XAMPP bawaan):
+Aplikasi memiliki dua jenis hak akses:
 
-   ```env
-   DB_CONNECTION=mysql
-   DB_HOST=127.0.0.1
-   DB_PORT=3306
-   DB_DATABASE=perpustakaan
-   DB_USERNAME=root
-   DB_PASSWORD=
-   ```
+- **Admin:** memiliki akses untuk mengelola produk, kategori, dashboard, dan transaksi.
+- **Pengunjung:** memiliki akses untuk melihat katalog, berbelanja, melakukan checkout, melihat riwayat pesanan, dan mengelola profil.
 
-7. Jalankan migration bawaan dan server:
+## Persyaratan Sistem
 
-   ```bash
-   php artisan migrate
-   php artisan serve
-   ```
+- XAMPP (Apache dan MySQL).
+- PHP 8.2 atau lebih baru.
+- Composer.
+- Node.js dan NPM (jika diperlukan untuk pengembangan aset).
+- Git.
+- Visual Studio Code atau editor kode lainnya.
 
-8. Buka `http://127.0.0.1:8000`.
+## Cara Instalasi dan Menjalankan Aplikasi
 
-> Pengguna macOS/Linux: ganti `copy .env.example .env` dengan `cp .env.example .env`.
+### 1. Clone Repository
 
-## Catatan Versi PHP
+Buka CMD, lalu jalankan:
 
-`composer.lock` di template ini dibuat dengan PHP 8.4. Jika `composer install` menampilkan error seperti *"requires php >=8.4.1"*, pilih salah satu:
+```bash
+cd C:\xampp\htdocs
+git clone https://github.com/nasywaamawaddatul-design/Bloome-Flower-Shop.git
+cd Bloome-Flower-Shop
+```
 
-- Perbarui XAMPP ke versi dengan PHP 8.4, atau
-- Jalankan `composer update` (Composer akan memilih versi paket yang cocok dengan PHP kalian; Laravel 12 mendukung PHP 8.2 ke atas).
+### 2. Instal Dependency
 
-Cek versi PHP dengan `php -v`.
+```bash
+composer install
+```
 
-## Masalah yang Sering Terjadi
+### 3. Membuat File Environment
 
-| Gejala | Solusi |
-| --- | --- |
-| `vendor/autoload.php` not found | Jalankan `composer install` |
-| No application encryption key | Jalankan `php artisan key:generate` |
-| Connection refused | Nyalakan MySQL di XAMPP |
-| Unknown database 'perpustakaan' | Buat database `perpustakaan` di phpMyAdmin |
-| Perubahan `.env` tidak terbaca | Jalankan `php artisan config:clear` |
+```bash
+copy .env.example .env
+php artisan key:generate
+```
 
-## Alur Pertemuan
+### 4. Konfigurasi Database
 
-| Pertemuan | Materi | Status |
-| --- | --- | --- |
-| 10 | Laravel Fundamental: struktur folder, routing, controller, Blade, layouting | Isi template ini |
-| 11 | MVC, Migration, Seeder & Factory, Model & Eloquent, koneksi `.env` | Dikerjakan saat live coding |
+Buat database melalui phpMyAdmin, kemudian sesuaikan konfigurasi database pada file `.env`.
+
+Contoh konfigurasi:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=bloome_flower_shop
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Nama database dapat disesuaikan dengan database yang dibuat.
+
+### 5. Migrasi dan Seeder
+
+Jalankan perintah:
+
+```bash
+php artisan migrate --seed
+```
+
+### 6. Membuat Storage Link
+
+```bash
+php artisan storage:link
+```
+
+### 7. Menjalankan Server
+
+```bash
+php artisan serve
+```
+
+Buka aplikasi melalui browser:
+
+```text
+http://127.0.0.1:8000
+```
+
+## Catatan
+
+- Pastikan Apache dan MySQL sudah aktif melalui XAMPP.
+- Sesuaikan konfigurasi database pada file `.env`.
+- File `.env` tidak disertakan dalam repository karena berisi konfigurasi lokal.
+- Folder `vendor` dibuat kembali dengan menjalankan `composer install`.
+- Jika foto produk belum muncul, pastikan storage link sudah dibuat.
+- Jangan menjalankan `migrate:fresh` pada database yang berisi data penting karena perintah tersebut menghapus tabel beserta datanya.
 
 ---
 
-Modul Praktikum Pemrograman Internet · Pendidikan Sistem dan Teknologi Informasi · UPI Kampus Purwakarta
+**Bloomé Flower Shop**
+
+Ujian Akhir Semester – Pemrograman Internet
+
+Pendidikan Sistem dan Teknologi Informasi
+
+UPI Kampus Purwakarta
